@@ -106,7 +106,7 @@ npx playwright install chromium
 npm run build && npm run test:e2e
 ```
 
-`npm run build` writes the site to `out/`, which runs on any static host. The browser tests serve `out/` on port 3100, or use what already answers there; set `BASE_URL` to test another address.
+`npm run build` writes the site to `out/`, which runs on any static host. Only production builds on Vercel count visits and measure page speed, with Vercel Web Analytics and Speed Insights. The browser tests serve `out/` on port 3100, or use what already answers there; set `BASE_URL` to test another address.
 
 ## Limits
 
