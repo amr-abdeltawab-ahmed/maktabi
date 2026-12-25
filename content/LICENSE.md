@@ -12,7 +12,7 @@ Copyright (c) 2026 Amr Abdeltawab. All rights reserved.
 | Personal texts: biography, experience, achievements, project descriptions and other writing about Amr and his work | `content/` |
 | Screenshots of Amr's projects | `content/pictures/`, `public/images/projects/` |
 | Screenshots of this site | `.github/images/` |
-| Amr's CV | not in this repository |
+| Amr's CV | `public/Amr-Abdeltawab.pdf` |
 
 You may view this content and use it to run a local copy of the site. You may not publish it, or reuse it as your own or someone else's portfolio.
 

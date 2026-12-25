@@ -12,3 +12,4 @@ playwright-report/
 /docs/
 /design-src/
 /public/*.pdf
+!/public/Amr-Abdeltawab.pdf
