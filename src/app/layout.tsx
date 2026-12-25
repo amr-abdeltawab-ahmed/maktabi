@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Caveat_Brush, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
@@ -38,6 +40,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <Overlays />
         </OfficeData>
+        {/* These scripts exist only on Vercel, which sets this variable during its builds. */}
+        {process.env.VERCEL_ENV === "production" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
