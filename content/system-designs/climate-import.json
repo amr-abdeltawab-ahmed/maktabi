@@ -1,0 +1,98 @@
+{
+  "id": "climate-import",
+  "order": 2,
+  "tab": "Data pipeline",
+  "title": "From climate files to a map",
+  "project": "climundo",
+  "note": "From the project’s own documentation.",
+  "selected": "importer",
+  "nodes": [
+    {
+      "id": "files",
+      "label": "Climate files",
+      "x": 20,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "CRU TS observations and CMIP6 model runs.",
+      "sub": "CRU TS, CMIP6"
+    },
+    {
+      "id": "importer",
+      "label": "Importer",
+      "x": 254,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "Weights each grid cell by the true area of it inside a governorate. Each file is one transaction.",
+      "sub": "area weighted"
+    },
+    {
+      "id": "database",
+      "label": "PostgreSQL",
+      "x": 488,
+      "y": 170,
+      "w": 190,
+      "h": 72,
+      "tone": "teal",
+      "note": "Holds governorate boundaries and monthly values only.",
+      "sub": "PostGIS"
+    },
+    {
+      "id": "api",
+      "label": "FastAPI",
+      "x": 742,
+      "y": 170,
+      "w": 140,
+      "h": 72,
+      "tone": "ink",
+      "note": "Builds seasons, years, baselines and each model’s change from its own past."
+    },
+    {
+      "id": "web",
+      "label": "nginx",
+      "x": 742,
+      "y": 326,
+      "w": 140,
+      "h": 72,
+      "tone": "ink",
+      "note": "Serves the web app, passes /api to FastAPI and limits request rate.",
+      "sub": "web app"
+    },
+    {
+      "id": "map",
+      "label": "React app",
+      "x": 488,
+      "y": 326,
+      "w": 190,
+      "h": 72,
+      "tone": "amber",
+      "note": "Draws its own SVG map and charts, and loads nothing from other sites.",
+      "sub": "map and charts"
+    }
+  ],
+  "edges": [
+    {
+      "from": "files",
+      "to": "importer"
+    },
+    {
+      "from": "importer",
+      "to": "database"
+    },
+    {
+      "from": "database",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "web"
+    },
+    {
+      "from": "web",
+      "to": "map"
+    }
+  ]
+}

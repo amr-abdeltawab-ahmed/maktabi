@@ -1,0 +1,129 @@
+{
+  "slug": "climundo",
+  "order": 7,
+  "title": "Climundo",
+  "kind": "Open source",
+  "eyebrow": "Open source, climate data",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "Past observations and CMIP6 scenario projections for Egypt, governorate by governorate.",
+  "taglineShort": "Egypt’s past climate and scenarios, by governorate.",
+  "summary": "Maps and comparisons of Egypt’s climate, past and projected",
+  "blurb": "Climate data explorer in FastAPI, PostGIS and React",
+  "description": "Self-hosted climate data explorer for Egypt: a map of observations and CMIP6 scenario projections by governorate, with comparison charts and downloads.",
+  "overview": "Climundo grew out of a graduation project; this version is a new implementation. The repository holds a small sample of real data: mean temperature and precipitation, two climate models and short periods. Projections are not statements of what will happen. Data: CRU TS 4.10 (University of East Anglia), CMIP6 climate models, and boundaries from CAPMAS and the World Food Programme.",
+  "problem": "Climate data comes as grids in large files. A question about one governorate needs one number for that place.",
+  "solution": "An importer weights each grid cell by how much of it lies inside a governorate and stores monthly values. The API builds seasons, years, baselines and scenario changes from those.",
+  "architecture": [
+    {
+      "name": "CRU TS and CMIP6",
+      "detail": "source files"
+    },
+    {
+      "name": "Importer",
+      "detail": "area-weighted monthly values"
+    },
+    {
+      "name": "PostGIS",
+      "detail": "PostgreSQL"
+    },
+    {
+      "name": "FastAPI",
+      "detail": "controller, service, repository"
+    },
+    {
+      "name": "React app",
+      "detail": "own SVG map and charts"
+    }
+  ],
+  "features": [
+    "Map by governorate for a year, season or month",
+    "Change from a baseline you choose",
+    "Up to four governorates side by side, with the range between models",
+    "Value for a clicked point or a drawn area",
+    "CSV, GeoJSON and PNG downloads",
+    "English and Arabic, light and dark, shareable addresses"
+  ],
+  "decisions": [
+    {
+      "title": "Store only governorate values",
+      "text": "Each month is computed once at import; a month with less than half the area covered gets no value."
+    },
+    {
+      "title": "Models kept apart",
+      "text": "Each model is compared with its own past, and the mean and range are shown at the end."
+    },
+    {
+      "title": "Own SVG map",
+      "text": "No map tiles, keys or third-party requests, at the cost of streets and terrain."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Data",
+      "value": "Small real sample"
+    },
+    {
+      "label": "Emission scenarios",
+      "value": "2"
+    },
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Code licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "fastapi",
+    "postgis",
+    "react",
+    "python",
+    "typescript",
+    "sqlalchemy",
+    "alembic",
+    "postgresql",
+    "openapi",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright"
+  ],
+  "related": [
+    "orkestr",
+    "knotera"
+  ],
+  "cover": "projects/climundo",
+  "coverAlt": "Map of mean temperature by governorate with filters and a yearly chart",
+  "screens": [
+    {
+      "title": "Change in temperature against a baseline",
+      "image": "projects/climundo-change"
+    },
+    {
+      "title": "Three governorates compared",
+      "image": "projects/climundo-comparison"
+    },
+    {
+      "title": "The precipitation map in Arabic",
+      "image": "projects/climundo-arabic"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/climundo",
+    "demo": null
+  },
+  "experience": null
+}

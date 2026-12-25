@@ -1,0 +1,119 @@
+{
+  "slug": "knotera",
+  "order": 10,
+  "title": "Knotera",
+  "kind": "Open source",
+  "eyebrow": "Open source, workflow automation",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "Connect apps on a visual canvas and let workflows do the repetitive work, on your own server.",
+  "taglineShort": "Self-hosted workflow automation on a visual canvas.",
+  "summary": "Visual workflow automation that survives restarts",
+  "blurb": "Workflow automation in Go and React",
+  "description": "Self-hosted workflow automation: a visual editor, webhooks and schedules, integrations and a full execution history.",
+  "overview": "A small alternative to Zapier, Make and n8n: one Go program with PostgreSQL and Redis.",
+  "problem": "An automation must not silently repeat an action, lose a run after a crash, or reach a private network.",
+  "solution": "Execution state is kept in PostgreSQL and Redis only wakes the workers. A step acts at most once unless you allow retries, credentials are encrypted, and private networks are blocked unless allowed.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "canvas editor"
+    },
+    {
+      "name": "Go API",
+      "detail": "controller, service, repository"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "owns execution state"
+    },
+    {
+      "name": "Redis",
+      "detail": "queue and sessions"
+    },
+    {
+      "name": "Workers",
+      "detail": "the workflow engine"
+    }
+  ],
+  "features": [
+    "Versioned workflows, so running ones do not change underneath you",
+    "Webhook, schedule and manual triggers",
+    "If, switch, filter, merge, delay and loop steps",
+    "HTTP, email, chat, GitHub, Google and PostgreSQL actions",
+    "Input and output of every step in the history, with run again and cancel",
+    "Encrypted credentials, hidden from history"
+  ],
+  "decisions": [
+    {
+      "title": "PostgreSQL owns the state",
+      "text": "Losing Redis delays executions but does not lose them."
+    },
+    {
+      "title": "A safe expression language",
+      "text": "Conditions use Expr, which has no side effects and cannot loop forever."
+    },
+    {
+      "title": "Sessions, not tokens",
+      "text": "They can be revoked and scripts cannot read them."
+    },
+    {
+      "title": "Standard router, hand-written SQL",
+      "text": "The Go standard library and a few tables need no framework or ORM."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Runs as",
+      "value": "One Go program"
+    },
+    {
+      "label": "Default",
+      "value": "At most once"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "golang",
+    "postgresql",
+    "redis",
+    "react",
+    "typescript",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "playwright"
+  ],
+  "related": [
+    "orkestr",
+    "rendezly"
+  ],
+  "cover": "projects/knotera",
+  "coverAlt": "The editor with a webhook, a GitHub issue step and a Slack step",
+  "screens": [
+    {
+      "title": "Building a workflow",
+      "image": "projects/knotera-editor"
+    },
+    {
+      "title": "An execution with the input and output of a step",
+      "image": "projects/knotera-history"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/knotera",
+    "demo": null
+  },
+  "experience": null
+}

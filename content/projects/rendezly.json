@@ -1,0 +1,120 @@
+{
+  "slug": "rendezly",
+  "order": 9,
+  "title": "Rendezly",
+  "kind": "Open source",
+  "eyebrow": "Open source, scheduling",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "Share a link, let people pick a time that suits you both, and keep the data on your own server.",
+  "taglineShort": "Self-hosted appointment booking by link.",
+  "summary": "Self-hosted appointment scheduling without double bookings",
+  "blurb": "Appointment scheduling in Go and React",
+  "description": "Self-hosted appointment scheduling with booking pages, real availability, email with calendar invitations and optional Google Calendar.",
+  "overview": "A self-hosted alternative to Calendly. Guests see times in their own timezone and can reschedule or cancel from the link in their email.",
+  "problem": "Two guests can click the same time at the same moment, and clocks change between timezones.",
+  "solution": "Bookings for one host take turns, and a database constraint refuses any overlap that would still get through. Email and calendar work is stored with the booking change and carried out by a worker.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "booking pages and dashboard"
+    },
+    {
+      "name": "Go API",
+      "detail": "controller, service, repository"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "bookings and outbox"
+    },
+    {
+      "name": "Redis",
+      "detail": "hands out work"
+    },
+    {
+      "name": "Worker",
+      "detail": "email and calendar"
+    }
+  ],
+  "features": [
+    "Event types with buffers, questions, limits and notice periods",
+    "Weekly hours, breaks, days off and several schedules",
+    "Instant booking or approval",
+    "Email with calendar invitations and reminders",
+    "Optional Google Calendar busy times and Meet links",
+    "Day, week and month views, contacts and history"
+  ],
+  "decisions": [
+    {
+      "title": "Lock the host, keep a constraint",
+      "text": "The lock makes daily limits safe; the constraint is the backstop."
+    },
+    {
+      "title": "No network calls in a transaction",
+      "text": "External busy times are fetched before it starts."
+    },
+    {
+      "title": "Redis only hands out work",
+      "text": "Losing its data delays things but loses nothing."
+    },
+    {
+      "title": "One Go program",
+      "text": "It serves the API, applies migrations or runs the worker."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Double bookings",
+      "value": "Refused by database"
+    },
+    {
+      "label": "Calendar",
+      "value": "Google, optional"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "golang",
+    "postgresql",
+    "redis",
+    "react",
+    "typescript",
+    "openapi",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "playwright"
+  ],
+  "related": [
+    "seatvana",
+    "knotera"
+  ],
+  "cover": "projects/rendezly",
+  "coverAlt": "The host’s week view with bookings",
+  "screens": [
+    {
+      "title": "A booking page with days and times",
+      "image": "projects/rendezly-booking"
+    },
+    {
+      "title": "The host’s calendar",
+      "image": "projects/rendezly-calendar"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/rendezly",
+    "demo": null
+  },
+  "experience": null
+}

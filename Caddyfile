@@ -1,0 +1,51 @@
+{
+	admin off
+	persist_config off
+}
+
+(headers) {
+	encode zstd gzip
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# Next.js needs inline scripts; the 3D room needs blob workers and WebAssembly.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+	}
+}
+
+# A domain name in SITE_ADDRESS turns on HTTPS. The default serves plain HTTP.
+{$SITE_ADDRESS::80} {
+	root * /srv
+	import headers
+
+	@pages not path /_next/static/* /images/* /models/*
+	header @pages Cache-Control no-cache
+	@hashed path /_next/static/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@media path /images/* /models/*
+	header @media Cache-Control "public, max-age=2592000"
+	# The model is not one of Caddy's default compressible types.
+	@model path *.glb
+	encode @model {
+		zstd
+		gzip
+		match header Content-Type model/gltf-binary*
+	}
+
+	file_server
+
+	handle_errors {
+		import headers
+		header Cache-Control no-cache
+		rewrite * /404.html
+		file_server
+	}
+}
+
+# For the container health check only; the port is not published.
+:8081 {
+	bind 127.0.0.1
+	root * /srv
+	file_server
+}

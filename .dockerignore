@@ -1,0 +1,12 @@
+.env*
+.git
+.github
+.next
+*.tsbuildinfo
+*:Zone.Identifier
+design-src
+docs
+node_modules
+out
+tests
+tools

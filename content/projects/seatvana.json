@@ -1,0 +1,126 @@
+{
+  "slug": "seatvana",
+  "order": 5,
+  "title": "Seatvana",
+  "kind": "Open source",
+  "eyebrow": "Open source, seat booking",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "Pick a seat on the map, look around from there in a real photograph, then book it.",
+  "taglineShort": "See the view from your seat before you book it.",
+  "summary": "Seat booking where you see the view before you choose",
+  "blurb": "Venue booking with seat views, in Go and Next.js",
+  "description": "Self-hosted venue exploration and seat booking with photo and 360° seat views, in English and Arabic.",
+  "overview": "Visitors explore a venue, compare views and hold seats without an account. Administrators set up venues, pictures, events and prices. There is no online payment (customers pay at the venue) and no email.",
+  "problem": "A seat map says where a seat is, not what you will see from it, and two people can want the same seat at once.",
+  "solution": "Administrators upload real photos and panoramas and assign them to seats; a shared view is labelled as coming from a nearby seat. A unique index in PostgreSQL allows one active booking for each event and seat.",
+  "architecture": [
+    {
+      "name": "Nginx",
+      "detail": "the only open port"
+    },
+    {
+      "name": "Next.js",
+      "detail": "seat map and panorama"
+    },
+    {
+      "name": "Go API",
+      "detail": "controller, service, repository"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "bookings and holds"
+    },
+    {
+      "name": "S3 storage",
+      "detail": "pictures"
+    }
+  ],
+  "features": [
+    "Seat map with sections, rows and seat types",
+    "Photo or 360° view from a seat, with up to three seats to compare",
+    "Holds that last 10 minutes, then a booking code and a secret link",
+    "Venue, event and booking administration",
+    "Backup and restore scripts, and removal of old customer data"
+  ],
+  "decisions": [
+    {
+      "title": "“Exact” is worked out, not typed",
+      "text": "A view is exact only for the seat it was taken from, so sharing it never claims more."
+    },
+    {
+      "title": "Holds in PostgreSQL",
+      "text": "A hold is a booking with an expiry time, so there is no second store that could disagree."
+    },
+    {
+      "title": "Poll, no WebSocket",
+      "text": "The map asks every 10 seconds; the unique index guarantees correctness."
+    },
+    {
+      "title": "One row per booking, not per seat",
+      "text": "Free seats are not stored for each event."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Parallel holds for one seat in a test",
+      "value": "50"
+    },
+    {
+      "label": "Hold time",
+      "value": "10 minutes"
+    },
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "golang",
+    "nextjs",
+    "postgresql",
+    "typescript",
+    "react",
+    "tanstack-query",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright"
+  ],
+  "related": [
+    "rendezly",
+    "ordivana"
+  ],
+  "cover": "projects/seatvana",
+  "coverAlt": "The home page with the view of a stage and a seat map showing where it points",
+  "screens": [
+    {
+      "title": "Three chosen seats for an event and their total",
+      "image": "projects/seatvana-event"
+    },
+    {
+      "title": "The view from one seat beside the venue map",
+      "image": "projects/seatvana-venue"
+    },
+    {
+      "title": "A cinema page in Arabic",
+      "image": "projects/seatvana-arabic"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/seatvana",
+    "demo": null
+  },
+  "experience": null
+}

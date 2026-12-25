@@ -1,0 +1,99 @@
+{
+  "id": "agent-runtime",
+  "order": 3,
+  "tab": "Architecture",
+  "title": "Who does what in Orkestr",
+  "project": "orkestr",
+  "note": "From the project’s own documentation.",
+  "selected": "api",
+  "nodes": [
+    {
+      "id": "frontend",
+      "label": "Next.js",
+      "x": 20,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "The only published service. It passes /api to the Go API, including the WebSocket.",
+      "sub": "app and office"
+    },
+    {
+      "id": "api",
+      "label": "Go API",
+      "x": 254,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "teal",
+      "note": "Owns all data, permissions and rules. Tools run here, next to authorization.",
+      "sub": "the rules"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "x": 488,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "Also the job queue and the event bus, so there is nothing else to run.",
+      "sub": "queue and events"
+    },
+    {
+      "id": "runtime",
+      "label": "Agent runtime",
+      "x": 254,
+      "y": 310,
+      "w": 170,
+      "h": 72,
+      "tone": "amber",
+      "note": "Python. Claims runs over HTTP and talks to the model provider.",
+      "sub": "fetches work"
+    },
+    {
+      "id": "llm",
+      "label": "Model provider",
+      "x": 488,
+      "y": 310,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "Anthropic, OpenAI or Google Gemini, with your own key.",
+      "sub": "your key"
+    },
+    {
+      "id": "sandbox",
+      "label": "Sandbox",
+      "x": 254,
+      "y": 30,
+      "w": 170,
+      "h": 72,
+      "tone": "amber",
+      "note": "Fetches commands and runs each in a new container without network.",
+      "sub": "one container each"
+    }
+  ],
+  "edges": [
+    {
+      "from": "frontend",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "db"
+    },
+    {
+      "from": "runtime",
+      "to": "api"
+    },
+    {
+      "from": "runtime",
+      "to": "llm"
+    },
+    {
+      "from": "sandbox",
+      "to": "api"
+    }
+  ]
+}

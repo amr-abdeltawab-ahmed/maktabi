@@ -1,0 +1,7 @@
+[
+  { "label": "Every day", "text": "Laravel, Git and Docker. Python when something should be automated." },
+  { "label": "Editor", "text": "PhpStorm and PyCharm for the main work, VS Code in Dark+ for the rest." },
+  { "label": "How a day runs", "text": "Plan it in writing. Build it in small steps. Test it in Docker before calling it done." },
+  { "label": "Setup", "text": "ASUS TUF Dash F15 with an MSI monitor. Windows 11 on the outside, Linux (WSL) on the inside." },
+  { "label": "I believe", "text": "If a rule matters, the database should enforce it too." }
+]

@@ -1,0 +1,6 @@
+[
+  { "id": "turkish", "name": "Turkish coffee", "tagline": "Strong, no undo", "lines": ["The first computer bug on record was a real moth, taped into a logbook in 1947.", "Status 418 means “I’m a teapot”. This machine never returns it.", "Give it a minute. Good coffee is synchronous."] },
+  { "id": "espresso", "name": "Espresso", "tagline": "Compiles in 25 seconds", "lines": ["It works on my machine. The coffee one.", "A short coffee is still a complete transaction."] },
+  { "id": "latte", "name": "Latte", "tagline": "Mostly middleware", "lines": ["Steamed milk is just a caching layer.", "Two hard things: cache invalidation, naming things, and off-by-one errors."] },
+  { "id": "tea", "name": "Tea", "tagline": "A valid alternative", "lines": ["Tea was here before all of us, and will handle the migration fine.", "Try typing sudo in the terminal."] }
+]

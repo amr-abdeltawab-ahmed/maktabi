@@ -1,0 +1,29 @@
+{
+  "id": "case-notes",
+  "order": 4,
+  "tab": "Case notes",
+  "title": "Problems and decisions",
+  "note": "Each one is described in the project’s repository.",
+  "cases": [
+    {
+      "title": "The last seat",
+      "text": "Row locks make the second request wait, then see the seat taken. A test sends eight students after one seat.",
+      "project": "enrolera"
+    },
+    {
+      "title": "One seat, one booking",
+      "text": "A partial unique index decides. A test sends 50 holds for one seat and exactly one succeeds.",
+      "project": "seatvana"
+    },
+    {
+      "title": "Paying once",
+      "text": "An idempotency key and a database constraint keep retries from charging twice.",
+      "project": "ordivana"
+    },
+    {
+      "title": "Every cent",
+      "text": "Each movement is a ledger entry whose parts add up to zero.",
+      "project": "lendestra"
+    }
+  ]
+}

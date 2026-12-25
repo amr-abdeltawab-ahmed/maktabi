@@ -1,0 +1,126 @@
+{
+  "slug": "enrolera",
+  "order": 2,
+  "title": "Enrolera",
+  "kind": "Open source",
+  "eyebrow": "Open source, student affairs",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "Self-hosted student affairs for one college office: records, enrolment, grades, transcripts and requests.",
+  "taglineShort": "Self-hosted records, enrolment, grades and transcripts.",
+  "summary": "Student records, enrolment, grades and transcripts for four roles",
+  "blurb": "Student affairs in Django and React",
+  "description": "Self-hosted student affairs: records, enrolment, grades, GPA, transcripts and requests, for four roles.",
+  "overview": "Administrators, registrars, instructors and students each get their own view, in English or Arabic. It sends no email, has no attendance or announcements, and the printed certificate is not an official document.",
+  "problem": "A college office has to keep student records, fill sections without overbooking them, and be able to say who changed a grade.",
+  "solution": "The office creates every account. Enrolment locks the student and the section before it counts seats, checks prerequisites, clashes and the credit limit, and the database refuses to change an audit entry.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "built and served on one port"
+    },
+    {
+      "name": "Django views",
+      "detail": "input and permission"
+    },
+    {
+      "name": "Services",
+      "detail": "rules and transactions"
+    },
+    {
+      "name": "Repositories",
+      "detail": "queries"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "records and audit log"
+    }
+  ],
+  "features": [
+    "Four roles, with temporary passwords that must be changed",
+    "Student records with search, filters and CSV export",
+    "Courses with prerequisites, terms and sections; no double booking of rooms or instructors",
+    "Enrolment that checks seats, prerequisites, clashes and credit hours",
+    "Grades, GPA on a 4.0 scale and printable transcripts",
+    "Requests for certificates and term leave, a dashboard and an audit log"
+  ],
+  "decisions": [
+    {
+      "title": "Lock before counting",
+      "text": "Enrolling locks the student’s row and then the section’s row, so two students cannot take the last seat."
+    },
+    {
+      "title": "No registration page",
+      "text": "The office creates every account and hands over a temporary password."
+    },
+    {
+      "title": "Lockout per name and address",
+      "text": "Five wrong passwords lock that pair for 15 minutes, because usernames are short and known."
+    },
+    {
+      "title": "Server sessions",
+      "text": "The only client is the web app, so there is no token a script could read."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Roles",
+      "value": "4"
+    },
+    {
+      "label": "Students after one seat in a test",
+      "value": "8"
+    },
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "django",
+    "postgresql",
+    "react",
+    "python",
+    "typescript",
+    "drf",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright"
+  ],
+  "related": [
+    "lendestra",
+    "crewvana"
+  ],
+  "cover": "projects/enrolera",
+  "coverAlt": "The office dashboard with pending requests and students by department and GPA",
+  "screens": [
+    {
+      "title": "A student’s weekly timetable",
+      "image": "projects/enrolera-timetable"
+    },
+    {
+      "title": "A transcript in Arabic",
+      "image": "projects/enrolera-transcript-ar"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/enrolera",
+    "demo": null
+  },
+  "experience": null
+}

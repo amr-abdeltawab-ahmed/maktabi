@@ -1,0 +1,131 @@
+{
+  "slug": "remedessa",
+  "order": 3,
+  "title": "Remedessa",
+  "kind": "Open source",
+  "eyebrow": "Open source, online pharmacy",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "A self-hosted online pharmacy with prescription review, expiry-aware stock and cash on delivery.",
+  "taglineShort": "Self-hosted pharmacy with prescription review and cash on delivery.",
+  "summary": "Online pharmacy with prescription review and stock that expires",
+  "blurb": "Online pharmacy in Laravel and React",
+  "description": "Self-hosted online pharmacy: cash on delivery, prescription review by a pharmacist, returns, and stock in batches with expiry dates.",
+  "overview": "For a licensed pharmacy that wants to take orders on its own server, in English or Arabic. Payment is cash on delivery only. It claims no certification or compliance and gives no medical advice.",
+  "problem": "Medicine expires, some of it needs a prescription, and the last box must not be sold twice.",
+  "solution": "Stock is received in batches and the one that expires first is sold first. An order with a prescription medicine waits for a pharmacist. Placing an order locks the products and batches and reads stock and prices again in the same transaction.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "shop and staff area"
+    },
+    {
+      "name": "Laravel API",
+      "detail": "controller, service, repository"
+    },
+    {
+      "name": "MySQL",
+      "detail": "orders, batches, activity log"
+    },
+    {
+      "name": "Uploaded files",
+      "detail": "prescriptions"
+    },
+    {
+      "name": "Worker",
+      "detail": "email, expiry, file retention"
+    }
+  ],
+  "features": [
+    "Search by product or ingredient, cart, and guest orders for products without a prescription",
+    "Prescription upload, approved or rejected by a pharmacist",
+    "Stock batches with expiry dates; expired stock is not sold",
+    "Cash records, returns and refunds",
+    "Invoices and order emails in two languages",
+    "Staff roles, delivery areas and an activity log"
+  ],
+  "decisions": [
+    {
+      "title": "Prices from the database",
+      "text": "If price, stock or fee changed since the customer looked, nothing is saved and they review the cart."
+    },
+    {
+      "title": "One checkout, one order",
+      "text": "Sending the same checkout twice returns the first order."
+    },
+    {
+      "title": "Sessions, not tokens",
+      "text": "The only client is its own site."
+    },
+    {
+      "title": "Settings in the database",
+      "text": "The operator changes shop details without redeploying."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Payment",
+      "value": "Cash on delivery"
+    },
+    {
+      "label": "Staff roles",
+      "value": "Admin, pharmacist, staff"
+    },
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "laravel",
+    "mysql",
+    "react",
+    "php",
+    "typescript",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "factories",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright",
+    "phpunit"
+  ],
+  "related": [
+    "ordivana",
+    "enrolera"
+  ],
+  "cover": "projects/remedessa",
+  "coverAlt": "The shop, with medicines and other products and their prices",
+  "screens": [
+    {
+      "title": "A pharmacist reviewing an order and its prescription",
+      "image": "projects/remedessa-review"
+    },
+    {
+      "title": "Cash collected and refunded, day by day",
+      "image": "projects/remedessa-dashboard"
+    },
+    {
+      "title": "A product page in Arabic",
+      "image": "projects/remedessa-arabic"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/remedessa",
+    "demo": null
+  },
+  "experience": null
+}

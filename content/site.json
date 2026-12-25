@@ -1,0 +1,44 @@
+{
+  "showPlaceholders": false,
+  "title": "Amr Abdeltawab, Software Developer",
+  "description": "Backend developer in Cairo. Walk around the office, or open the recruiter view: Laravel, Django, Golang, and open-source projects you can run yourself.",
+  "url": "https://amrabdeltawab.com",
+  "room": {
+    "greeting": "Everything lit in this room opens part of my work.",
+    "tabletGreeting": "Tap a lamp to open that part of my work.",
+    "phoneGreeting": "Tap a lamp, or start here:",
+    "currentWork": "Where I work today",
+    "terminalPrompt": "visitor@amr-office",
+    "terminalLink": "Prefer a terminal?"
+  },
+  "messages": {
+    "introTitle": "This is my office. Look around.",
+    "introText": "Lamps mark things you can open. Start with my desk, or go where you like. You can always press Esc to come back here.",
+    "introPrimary": "Show me the desk",
+    "introSkip": "Skip, I'll explore",
+    "welcomeBack": "Welcome back. You were reading",
+    "loadingTitle": "Turning on the lights",
+    "fallbackTitle": "3D is off on this device",
+    "fallbackText": "Your browser could not start WebGL, so this is a picture of the office. Every page still works.",
+    "fallbackRetry": "Try 3D again",
+    "retryFailed": "3D still cannot start on this device.",
+    "saverTitle": "This is a picture of the office",
+    "saverText": "The 3D room is about 1.4 MB, so it waits until you ask for it.",
+    "saverLoad": "Load the 3D room",
+    "notFoundTitle": "Nothing at this address",
+    "notFoundText": "The page may have moved. The office and every section still work."
+  },
+  "pages": {
+    "projects": { "title": "Projects", "intro": "What I have built." },
+    "system-design": { "title": "System design", "intro": "How the pieces fit." },
+    "skills": { "title": "Skills, by where I used them", "intro": "No percentages. Each one points to work you can check." },
+    "open-source": { "title": "The workbench", "intro": "Things I build in the open. Take them apart, use them, tell me what broke." },
+    "about": { "title": "About me", "intro": "The person at the desk." },
+    "desk": { "title": "What stays within reach", "intro": "The robot is called Mismar. He has never fixed a bug, but he listens." },
+    "experience": { "title": "Career so far", "intro": "Two current roles run side by side." },
+    "achievements": { "title": "Things worth framing", "intro": "Contest and degree." },
+    "coffee": { "title": "Take five", "intro": "Nothing to learn here. Pick a cup." },
+    "contact": { "title": "Good to see you", "intro": "A role, a project or a question about something here." },
+    "recruiter": { "title": "Recruiter view", "intro": "Role, dates and skills on one page." }
+  }
+}

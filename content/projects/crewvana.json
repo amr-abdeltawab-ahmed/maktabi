@@ -1,0 +1,125 @@
+{
+  "slug": "crewvana",
+  "order": 1,
+  "title": "Crewvana",
+  "kind": "Open source",
+  "eyebrow": "Open source, HR and payroll",
+  "categories": [
+    "featured",
+    "personal",
+    "open"
+  ],
+  "featured": true,
+  "tagline": "Self-hosted HR for a small company: people, leave and payroll, in English and Arabic.",
+  "taglineShort": "Self-hosted people, leave and payroll, in English and Arabic.",
+  "summary": "Employee records, leave approvals and payroll on your own server",
+  "blurb": "HR and payroll in Rust and React",
+  "description": "Self-hosted HR: employee records, leave with approvals, payroll, and payslips as PDF in English and Arabic.",
+  "overview": "For a small company that wants its staff records, time off and monthly pay on its own server. It ships no country’s rules and is not legal or tax advice: tax and insurance are rules you set up, and the ones in the demo data are invented.",
+  "problem": "A small company has to keep staff records, approve time off and work out pay each month, while salaries and national ids stay private.",
+  "solution": "One server program with PostgreSQL behind it. Each request is checked for the person’s role, national ids and bank accounts are encrypted in the database, and a finalized payroll month cannot be changed. A later change that reaches into it becomes a correction in the next run.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "TypeScript, Tailwind"
+    },
+    {
+      "name": "Rust server",
+      "detail": "axum, controller, service, repository"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "constraints, triggers, documents"
+    },
+    {
+      "name": "Worker",
+      "detail": "sends email from an outbox"
+    }
+  ],
+  "features": [
+    "Employee records with contracts, departments, an org chart, job history and documents",
+    "Leave types, holidays, half days, balances, approvals and a team calendar",
+    "Payroll with allowances, deductions, adjustments and bracket rules with a cap",
+    "Payslips as PDF in English or Arabic, and a CSV export of a month",
+    "Admin, HR, manager and employee access, with an activity log",
+    "National ids and bank accounts encrypted with AES-GCM"
+  ],
+  "decisions": [
+    {
+      "title": "SQL stays visible",
+      "text": "Constraints and triggers are part of the design, so queries are written by hand with sqlx."
+    },
+    {
+      "title": "Sessions, not tokens",
+      "text": "Access can be taken away at once, which a signed token cannot do on its own."
+    },
+    {
+      "title": "No Redis",
+      "text": "The only background jobs are sending email and clearing old sessions, so they run from PostgreSQL."
+    },
+    {
+      "title": "Documents in the database",
+      "text": "One backup covers everything, and erasing a person is one transaction."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Money",
+      "value": "Whole minor units"
+    },
+    {
+      "label": "Finalized months",
+      "value": "Never change"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "rust",
+    "postgresql",
+    "react",
+    "typescript",
+    "axum",
+    "sqlx",
+    "tokio",
+    "openapi",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright"
+  ],
+  "related": [
+    "enrolera",
+    "lendestra"
+  ],
+  "cover": "projects/crewvana",
+  "coverAlt": "The home page of the manager, with leave requests waiting for a decision",
+  "screens": [
+    {
+      "title": "Payslip with earnings and deductions",
+      "image": "projects/crewvana-payslip"
+    },
+    {
+      "title": "Team calendar in Arabic",
+      "image": "projects/crewvana-calendar"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/crewvana",
+    "demo": null
+  },
+  "experience": null
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "icpc-ecpc-2023",
+    "title": "ICPC ECPC Qualifications",
+    "subtitle": "Honorable Mention, 12 August 2023",
+    "date": "2023-08-12",
+    "text": "Recognized among more than 100 participating teams in a collegiate programming contest.",
+    "frame": {
+      "title": "ICPC ECPC 2023",
+      "text": "Honorable Mention among 100+ teams",
+      "x": 40.76,
+      "y": 10.67,
+      "w": 22.08,
+      "h": 27.33
+    },
+    "action": {
+      "label": "View certificate",
+      "href": "/achievements#icpc-ecpc-2023"
+    },
+    "certificate": {
+      "facts": [
+        {
+          "label": "Result",
+          "value": "Honorable Mention"
+        },
+        {
+          "label": "Date",
+          "value": "12 August 2023"
+        },
+        {
+          "label": "Field",
+          "value": "100+ teams"
+        }
+      ],
+      "text": "A collegiate programming contest solved in teams, against the clock.",
+      "image": null,
+      "url": "https://drive.google.com/file/d/1e8PREbrl2Lj6YAb0Ir70LVSVegmYkQrm/view"
+    }
+  },
+  {
+    "slug": "information-systems-degree",
+    "title": "Bachelor's in Information Systems",
+    "subtitle": "Cairo University, July 2025",
+    "date": "2025-07",
+    "text": "Faculty of Computer Science and Artificial Intelligence, 2021 to 2025.",
+    "frame": {
+      "title": "Information Systems",
+      "text": "Bachelor’s, Cairo University",
+      "x": 19.38,
+      "y": 49.44,
+      "w": 22.08,
+      "h": 26.22
+    },
+    "action": {
+      "label": "See the timeline",
+      "href": "/experience"
+    }
+  },
+  {
+    "slug": "weather-atlas-delivered",
+    "title": "Weather Atlas delivered",
+    "subtitle": "Graduation project, 2025",
+    "date": "2025",
+    "text": "A climate platform for Egypt’s Ministry of Environment, under UNDP and GCF.",
+    "frame": {
+      "title": "Weather Atlas",
+      "text": "Delivered 2025",
+      "x": 17.57,
+      "y": 18.67,
+      "w": 18.54,
+      "h": 22.78
+    },
+    "action": {
+      "label": "See the timeline",
+      "href": "/experience"
+    }
+  },
+  {
+    "slug": "first-full-time-role",
+    "title": "First full-time role",
+    "subtitle": "Homzmart, August 2025",
+    "date": "2025-08",
+    "text": "From freelance and university straight into backend work across four stacks.",
+    "frame": {
+      "title": "Homzmart",
+      "text": "First full-time role",
+      "x": 63.54,
+      "y": 51.67,
+      "w": 15.69,
+      "h": 19.33
+    },
+    "action": {
+      "label": "See the role",
+      "href": "/experience"
+    }
+  },
+  {
+    "slug": "first-paid-work",
+    "title": "First paid work",
+    "subtitle": "Freelance, July 2023",
+    "date": "2023-07",
+    "text": "Python automation that cut manual tasks by more than 70%.",
+    "frame": {
+      "title": "First paid work",
+      "text": "July 2023",
+      "x": 67.08,
+      "y": 18.67,
+      "w": 12.08,
+      "h": 26.22
+    },
+    "action": {
+      "label": "See the timeline",
+      "href": "/experience"
+    }
+  },
+  {
+    "slug": "next",
+    "title": "The next one",
+    "subtitle": "Empty on purpose",
+    "date": null,
+    "text": "This frame is waiting for the next certificate.",
+    "frame": {
+      "title": "The next one",
+      "text": "Frame ready",
+      "x": 48.19,
+      "y": 50,
+      "w": 12.08,
+      "h": 25.11
+    },
+    "action": {
+      "label": "Contact me",
+      "href": "/contact"
+    }
+  }
+]

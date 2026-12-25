@@ -1,0 +1,96 @@
+{
+  "office": {
+    "picture": { "night": "office/night", "day": "office/day", "alt": "The office. Amr sits at his desk in the centre and looks toward you, with a coffee corner, sofa, bookshelf, whiteboard, workshop bench, glass meeting room and contact desk around him" },
+    "camera": { "position": [25.78, 19.76, 15.58], "target": [5.85, 0.75, -4.35], "fov": 16.9 }
+  },
+  "phone": {
+    "picture": { "night": "office/phone", "day": "office/phone-day", "alt": "The office seen from a fixed corner view, with Amr at his desk" },
+    "camera": { "position": [24.35, 21.88, 14.05], "target": [5.4, 0.95, -4.9], "fov": 23.4 }
+  },
+  "zones": [
+    {
+      "id": "projects", "route": "/projects", "label": "Projects", "hint": "What I have built", "mesh": "Workstation",
+      "picture": "stills/workstation", "pictureAlt": "The main monitor on the desk", "surface": "in-object", "phoneView": "header",
+      "lamp": { "x": 54.79, "y": 34.46, "side": "bottom" }, "phoneLamp": { "x": 53.31, "y": 42.58 },
+      "showOn": ["tab", "land"], "pinnedOn": ["desk", "tab", "land", "phone"],
+      "camera": { "position": [5.103, 1.621, -4.29], "target": [5.103, 1.601, -5.55], "fov": 45.23, "travel": 1.1 },
+      "previous": "office", "next": "whiteboard"
+    },
+    {
+      "id": "gallery", "label": "Featured project", "mesh": "Stand",
+      "surface": "page",
+      "lamp": { "x": 69.79, "y": 64.48, "side": "top" }
+    },
+    {
+      "id": "whiteboard", "route": "/system-design", "label": "System design", "hint": "How the pieces fit", "mesh": "Whiteboard",
+      "picture": "stills/whiteboard", "pictureAlt": "The whiteboard under its track lights", "surface": "in-object", "phoneView": "none",
+      "lamp": { "x": 66.55, "y": 22.17, "side": "bottom" }, "phoneLamp": { "x": 69.86, "y": 32.34 },
+      "showOn": ["tab", "land"],
+      "camera": { "position": [4.85, 1.66, -6.55], "target": [4.85, 1.66, -8.95], "fov": 42.7, "travel": 1.3 },
+      "previous": "projects", "next": "skills"
+    },
+    {
+      "id": "skills", "route": "/skills", "label": "Skills", "hint": "What I use, and where", "mesh": "Bookshelf",
+      "picture": "stills/bookshelf", "pictureAlt": "The bookshelf, full of books, lit from inside", "surface": "panel", "phoneView": "header",
+      "lamp": { "x": 52.77, "y": 13.77, "side": "bottom" }, "phoneLamp": { "x": 50.54, "y": 25.27 },
+      "showOn": ["tab", "land"], "pinnedOn": ["tab"],
+      "camera": { "position": [2.2, 1.42, -4.75], "target": [2.2, 1.38, -8.8], "fov": 34.6, "travel": 1.3 },
+      "previous": "whiteboard", "next": "opensource"
+    },
+    {
+      "id": "opensource", "route": "/open-source", "label": "Open source", "hint": "Repositories and tools", "mesh": "Workshop",
+      "picture": "stills/workshop", "pictureAlt": "A workshop bench with a teal pegboard, a neon branch sign, tools and small electronics", "surface": "panel", "phoneView": "header",
+      "lamp": { "x": 77.05, "y": 32.18, "side": "bottom" },
+      "showOn": ["tab", "land"],
+      "camera": { "position": [8.99, 2.27, -4.95], "target": [7.4, 1.25, -8.7], "fov": 27, "shift": 0.2, "travel": 1.3 },
+      "previous": "skills", "next": "about"
+    },
+    {
+      "id": "experience", "route": "/experience", "label": "Experience", "hint": "Three roles since 2023", "mesh": "MeetingRoom",
+      "picture": "stills/meeting", "pictureAlt": "The wall screen in the meeting room", "surface": "in-object", "phoneView": "none",
+      "lamp": { "x": 85.66, "y": 51.2, "side": "left" },
+      "showOn": ["tab", "land"],
+      "camera": { "position": [10.3, 1.644, -6.17], "target": [10.3, 1.624, -8.94], "fov": 29.7, "travel": 1.3 },
+      "previous": "about", "next": "achievements"
+    },
+    {
+      "id": "about", "route": "/about", "label": "About me", "hint": "The person at the desk", "mesh": "Lounge",
+      "picture": "stills/lounge", "pictureAlt": "Amr on the office sofa with a mug, the cat asleep beside him", "surface": "panel", "phoneView": "sheet",
+      "focus": { "phone": 0.45, "land": 0.33 },
+      "lamp": { "x": 31.38, "y": 49.96, "side": "top" }, "phoneLamp": { "x": 20.58, "y": 54.36 },
+      "showOn": ["tab", "land"],
+      "camera": { "position": [5.69, 2.01, 2.53], "target": [3.95, 0.8, -2], "fov": 27, "shift": 0.2, "travel": 1.1 },
+      "previous": "opensource", "next": "experience"
+    },
+    {
+      "id": "achievements", "route": "/achievements", "label": "Achievements", "hint": "Contest and degree", "mesh": "Achievements",
+      "picture": "stills/achievements", "pictureAlt": "Six picture frames on the office wall above a shelf with two trophies", "surface": "in-object", "phoneView": "header",
+      "lamp": { "x": 26.64, "y": 22.97, "side": "bottom" }, "phoneLamp": { "x": 13.83, "y": 33.01 },
+      "showOn": ["tab"],
+      "camera": { "position": [3.05, 1.6, -3.9], "target": [0, 1.6, -3.9], "fov": 32.5, "travel": 1.3 },
+      "previous": "experience", "next": "desk"
+    },
+    {
+      "id": "desk", "route": "/desk", "label": "My desk", "hint": "Tools and habits", "mesh": "PersonalDesk",
+      "picture": "stills/desk", "pictureAlt": "A low wooden cabinet by the window with a record player, a small robot, and books under headphones", "surface": "panel", "phoneView": "header",
+      "lamp": { "x": 38.69, "y": 30.06, "side": "bottom" },
+      "camera": { "position": [4.75, 2.17, -3.73], "target": [1.6, 0.9, -5.2], "fov": 27, "shift": 0.2, "travel": 1.1 },
+      "previous": "achievements", "next": "coffee"
+    },
+    {
+      "id": "coffee", "route": "/coffee", "label": "Coffee corner", "hint": "Take a short break", "mesh": "Coffee",
+      "picture": "stills/coffee", "pictureAlt": "The coffee machine, jars and cups under a glowing neon cup sign", "surface": "panel", "phoneView": "sheet",
+      "lamp": { "x": 17.15, "y": 34.04, "side": "bottom" },
+      "camera": { "position": [4.25, 2.37, 0.1], "target": [0.35, 1.62, -1.55], "fov": 27, "shift": 0.2, "travel": 1.3 },
+      "previous": "desk", "next": "contact"
+    },
+    {
+      "id": "contact", "route": "/contact", "label": "Contact", "hint": "Write to me, get my CV", "mesh": "Contact",
+      "picture": "stills/contact", "pictureAlt": "Amr stands behind the contact desk and waves, with an orange phone and a laptop in front of him", "surface": "panel", "phoneView": "close",
+      "lamp": { "x": 53.98, "y": 76.41, "side": "top" }, "phoneLamp": { "x": 52.06, "y": 76.19 },
+      "showOn": ["tab", "land"],
+      "camera": { "position": [10.48, 1.82, 2.69], "target": [9.3, 1.1, -1.7], "fov": 27, "shift": 0.2, "travel": 1.1 },
+      "previous": "coffee", "next": "office"
+    }
+  ]
+}

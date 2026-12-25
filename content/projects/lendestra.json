@@ -1,0 +1,128 @@
+{
+  "slug": "lendestra",
+  "order": 4,
+  "title": "Lendestra",
+  "kind": "Open source",
+  "eyebrow": "Open source, peer-to-peer lending",
+  "categories": [
+    "featured",
+    "personal",
+    "open"
+  ],
+  "featured": true,
+  "tagline": "Peer-to-peer lending with a double-entry ledger. Payments, identity checks and credit scoring are simulated.",
+  "taglineShort": "Lending with a double-entry ledger; money and checks are simulated.",
+  "summary": "Loans funded in shares, with every cent in a ledger (simulated money)",
+  "blurb": "Simulated lending platform in Django and React",
+  "description": "Self-hosted lending platform where lenders fund loans in shares and a double-entry ledger records every cent. Payments, identity checks and scoring are simulated.",
+  "overview": "Borrowers list loans and lenders fund them in shares, in English or Arabic. No real money moves and no document or credit bureau is consulted: Lendestra is not for real money.",
+  "problem": "A lending platform must never create, lose or pay money twice, even when requests are repeated or arrive together.",
+  "solution": "Every movement is one ledger entry whose parts add up to zero. Money requests carry an idempotency key, loans and accounts are locked in a fixed order, and the database refuses unbalanced entries and changes to written ones.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "borrower, lender and staff"
+    },
+    {
+      "name": "Django API",
+      "detail": "views, services, repositories"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "ledger with guards"
+    },
+    {
+      "name": "Scheduler",
+      "detail": "late fees, defaults, auto-invest"
+    }
+  ],
+  "features": [
+    "Grades A to E from declared figures, with the points shown",
+    "Funding in shares; money returns if a loan does not fill in time",
+    "Monthly instalments, late fee, default and early payoff",
+    "Auto-invest rules for lenders",
+    "Portfolio, wallet and statement with CSV download",
+    "Staff area with identity checks and a read-only ledger"
+  ],
+  "decisions": [
+    {
+      "title": "Price by grade",
+      "text": "One rate for each grade, not competing offers on parts of a loan, which would add an auction."
+    },
+    {
+      "title": "Cents are never invented",
+      "text": "Repayments are split by the largest remainders, so the parts always add up to the payment."
+    },
+    {
+      "title": "Guards in the database",
+      "text": "Unbalanced entries, edits and negative balances are refused even if the app is wrong."
+    },
+    {
+      "title": "Server sessions",
+      "text": "A session can be revoked at once, and there is no token code."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Money",
+      "value": "Simulated"
+    },
+    {
+      "label": "Smallest share",
+      "value": "$25"
+    },
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "django",
+    "postgresql",
+    "react",
+    "python",
+    "typescript",
+    "drf",
+    "openapi",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright"
+  ],
+  "related": [
+    "ordivana",
+    "crewvana"
+  ],
+  "cover": "projects/lendestra",
+  "coverAlt": "A loan seen by its borrower, with the amount repaid, terms and grade points",
+  "screens": [
+    {
+      "title": "A lender’s portfolio by grade",
+      "image": "projects/lendestra-portfolio"
+    },
+    {
+      "title": "Staff overview with ledger health",
+      "image": "projects/lendestra-admin"
+    },
+    {
+      "title": "The loan market in Arabic",
+      "image": "projects/lendestra-arabic"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/lendestra",
+    "demo": null
+  },
+  "experience": null
+}

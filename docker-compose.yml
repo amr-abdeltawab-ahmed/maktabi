@@ -1,0 +1,26 @@
+# docker compose up -d --build --wait   (settings: .env.example)
+name: maktabi
+
+services:
+  web:
+    image: maktabi
+    build: .
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-4373}:80"
+      - "${HTTPS_PORT:-4374}:443"
+      - "${HTTPS_PORT:-4374}:443/udp"
+    volumes:
+      - data:/data
+    read_only: true
+    mem_limit: 128m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  data:

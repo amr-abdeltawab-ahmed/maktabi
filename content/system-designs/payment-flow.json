@@ -1,0 +1,120 @@
+{
+  "id": "payment-flow",
+  "order": 1,
+  "tab": "Request flow",
+  "title": "Paying once",
+  "project": "ordivana",
+  "summary": "Idempotent payments with a simulated gateway",
+  "searchTitle": "Payment that is not taken twice",
+  "note": "From the project’s own documentation.",
+  "selected": "payment",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "x": 20,
+      "y": 170,
+      "w": 150,
+      "h": 72,
+      "tone": "ink",
+      "note": "Sends an Idempotency-Key with each payment, so a repeat returns the same payment.",
+      "sub": "pays an order"
+    },
+    {
+      "id": "api",
+      "label": "Laravel API",
+      "x": 234,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "Controller, service and repository. A row lock keeps a payment and a cancellation from crossing.",
+      "sub": "checks the order"
+    },
+    {
+      "id": "payment",
+      "label": "Waiting payment",
+      "x": 468,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "teal",
+      "note": "Saved before the gateway is called. A database constraint allows one live payment per order.",
+      "sub": "saved first"
+    },
+    {
+      "id": "gateway",
+      "label": "Gateway",
+      "x": 702,
+      "y": 170,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "Simulated card and PayPal style gateways. No money moves.",
+      "sub": "simulated"
+    },
+    {
+      "id": "webhook",
+      "label": "Signed webhook",
+      "x": 702,
+      "y": 326,
+      "w": 170,
+      "h": 72,
+      "tone": "amber",
+      "note": "The PayPal style result arrives a few seconds later, signed.",
+      "sub": "settles it"
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "x": 468,
+      "y": 326,
+      "w": 170,
+      "h": 72,
+      "tone": "amber",
+      "note": "Asks the gateway again about payments with no answer, with the same key, and expires unpaid orders.",
+      "sub": "asks again"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL",
+      "x": 234,
+      "y": 326,
+      "w": 170,
+      "h": 72,
+      "tone": "ink",
+      "note": "Orders, payments and the queue.",
+      "sub": "one database"
+    }
+  ],
+  "edges": [
+    {
+      "from": "browser",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "payment"
+    },
+    {
+      "from": "payment",
+      "to": "gateway"
+    },
+    {
+      "from": "gateway",
+      "to": "webhook",
+      "tone": "amber"
+    },
+    {
+      "from": "worker",
+      "to": "payment",
+      "label": "retries",
+      "dashed": true,
+      "tone": "amber"
+    },
+    {
+      "from": "api",
+      "to": "mysql"
+    }
+  ]
+}

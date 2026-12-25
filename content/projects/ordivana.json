@@ -1,0 +1,132 @@
+{
+  "slug": "ordivana",
+  "order": 6,
+  "title": "Ordivana",
+  "kind": "Open source",
+  "eyebrow": "Open source, orders and payments",
+  "categories": [
+    "personal",
+    "open"
+  ],
+  "featured": false,
+  "tagline": "Shop orders, stock, coupons and refunds, with simulated payments that are not taken twice.",
+  "taglineShort": "Shop orders and refunds with safe, simulated payments.",
+  "summary": "Orders and payments that survive double clicks (simulated gateway)",
+  "blurb": "Order and payment platform in Laravel and React",
+  "description": "Self-hosted order and payment platform with coupons, partial refunds, invoices and stock reservation. The payment gateway is simulated.",
+  "overview": "A small shop with an admin area, in English or Arabic. No card details are asked for and no money moves; selling for real would need a payment provider.",
+  "problem": "Double clicks, retries and lost connections can charge an order twice or sell stock that is not there.",
+  "solution": "Confirming an order reserves stock. A payment is saved as waiting, sent to the gateway with its own key, then settled. A database constraint allows one live payment for each order.",
+  "architecture": [
+    {
+      "name": "React app",
+      "detail": "shop and admin"
+    },
+    {
+      "name": "Laravel API",
+      "detail": "controller, service, repository"
+    },
+    {
+      "name": "MySQL",
+      "detail": "orders, payments, queue"
+    },
+    {
+      "name": "Simulated gateways",
+      "detail": "card and PayPal style"
+    },
+    {
+      "name": "Worker",
+      "detail": "expiry, retries, email"
+    }
+  ],
+  "features": [
+    "Product search, cart, coupons, tax and shipping worked out by the server",
+    "Stock reservation that expires with unpaid orders",
+    "Full and partial refunds",
+    "Order history, invoices and emails in two languages",
+    "Products, coupons and a sales report by day",
+    "Documented API"
+  ],
+  "decisions": [
+    {
+      "title": "Save before charging",
+      "text": "An unknown result stays “waiting” and the gateway is asked again with the same key."
+    },
+    {
+      "title": "One live payment",
+      "text": "The database, not the app, refuses a second one for an order."
+    },
+    {
+      "title": "A gateway interface",
+      "text": "Card answers at once, PayPal style settles by webhook, because real flows differ."
+    },
+    {
+      "title": "Stock taken at confirm",
+      "text": "A conditional update takes all lines of an order or none."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Payments",
+      "value": "Simulated"
+    },
+    {
+      "label": "Unpaid orders expire",
+      "value": "30 minutes by default"
+    },
+    {
+      "label": "Languages",
+      "value": "English and Arabic"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "laravel",
+    "mysql",
+    "react",
+    "php",
+    "typescript",
+    "openapi",
+    "tanstack-query",
+    "react-router",
+    "vite",
+    "tailwind",
+    "i18n",
+    "rest",
+    "service-repository",
+    "factories",
+    "docker",
+    "docker-compose",
+    "github-actions",
+    "playwright",
+    "phpunit"
+  ],
+  "related": [
+    "remedessa",
+    "lendestra"
+  ],
+  "cover": "projects/ordivana",
+  "coverAlt": "The shop with products and prices",
+  "screens": [
+    {
+      "title": "Paying, with a simulated result chosen",
+      "image": "projects/ordivana-pay"
+    },
+    {
+      "title": "The sales report",
+      "image": "projects/ordivana-report"
+    },
+    {
+      "title": "The shop in Arabic",
+      "image": "projects/ordivana-arabic"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/ordivana",
+    "demo": null
+  },
+  "experience": null
+}

@@ -1,0 +1,543 @@
+{
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python"
+    },
+    {
+      "id": "php",
+      "name": "PHP"
+    },
+    {
+      "id": "golang",
+      "name": "Golang"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript"
+    },
+    {
+      "id": "sql",
+      "name": "SQL"
+    },
+    {
+      "id": "java",
+      "name": "Java"
+    },
+    {
+      "id": "c",
+      "name": "C"
+    },
+    {
+      "id": "cpp",
+      "name": "C++"
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel"
+    },
+    {
+      "id": "django",
+      "name": "Django"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI"
+    },
+    {
+      "id": "magento",
+      "name": "Magento"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL"
+    },
+    {
+      "id": "postgis",
+      "name": "PostGIS"
+    },
+    {
+      "id": "timescaledb",
+      "name": "TimescaleDB"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL"
+    },
+    {
+      "id": "sqlserver",
+      "name": "SQL Server"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB"
+    },
+    {
+      "id": "react",
+      "name": "React"
+    },
+    {
+      "id": "materialui",
+      "name": "Material UI"
+    },
+    {
+      "id": "blade",
+      "name": "Blade"
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS"
+    },
+    {
+      "id": "jquery",
+      "name": "jQuery"
+    },
+    {
+      "id": "ajax",
+      "name": "AJAX"
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap"
+    },
+    {
+      "id": "html",
+      "name": "HTML"
+    },
+    {
+      "id": "css",
+      "name": "CSS"
+    },
+    {
+      "id": "aws",
+      "name": "AWS"
+    },
+    {
+      "id": "docker",
+      "name": "Docker"
+    },
+    {
+      "id": "git",
+      "name": "Git"
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI API"
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas"
+    },
+    {
+      "id": "geopandas",
+      "name": "GeoPandas"
+    },
+    {
+      "id": "xarray",
+      "name": "xarray"
+    },
+    {
+      "id": "factories",
+      "name": "Factories and seeders"
+    },
+    {
+      "id": "service-repository",
+      "name": "Service-Repository pattern"
+    },
+    {
+      "id": "modular",
+      "name": "Modular architecture"
+    },
+    {
+      "id": "rest",
+      "name": "RESTful APIs"
+    },
+    {
+      "id": "mvc",
+      "name": "MVC"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript"
+    },
+    {
+      "id": "rust",
+      "name": "Rust"
+    },
+    {
+      "id": "drf",
+      "name": "Django REST Framework"
+    },
+    {
+      "id": "sqlalchemy",
+      "name": "SQLAlchemy"
+    },
+    {
+      "id": "alembic",
+      "name": "Alembic"
+    },
+    {
+      "id": "sqlx",
+      "name": "sqlx"
+    },
+    {
+      "id": "axum",
+      "name": "axum"
+    },
+    {
+      "id": "phpunit",
+      "name": "PHPUnit"
+    },
+    {
+      "id": "tokio",
+      "name": "Tokio"
+    },
+    {
+      "id": "openapi",
+      "name": "OpenAPI"
+    },
+    {
+      "id": "redis",
+      "name": "Redis"
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js"
+    },
+    {
+      "id": "tanstack-query",
+      "name": "TanStack Query"
+    },
+    {
+      "id": "react-router",
+      "name": "React Router"
+    },
+    {
+      "id": "vite",
+      "name": "Vite"
+    },
+    {
+      "id": "i18n",
+      "name": "Internationalization and right-to-left"
+    },
+    {
+      "id": "docker-compose",
+      "name": "Docker Compose"
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright"
+    }
+  ],
+  "groups": [
+    {
+      "id": "languages",
+      "name": "Languages",
+      "shelf": 0,
+      "rows": [
+        {
+          "skills": [
+            "python"
+          ]
+        },
+        {
+          "skills": [
+            "php"
+          ]
+        },
+        {
+          "skills": [
+            "golang"
+          ]
+        },
+        {
+          "skills": [
+            "typescript"
+          ]
+        },
+        {
+          "skills": [
+            "rust"
+          ]
+        },
+        {
+          "skills": [
+            "javascript"
+          ]
+        },
+        {
+          "skills": [
+            "sql"
+          ],
+          "note": "Every project here"
+        },
+        {
+          "skills": [
+            "java",
+            "c",
+            "cpp"
+          ],
+          "note": "University projects"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend",
+      "shelf": 1,
+      "rows": [
+        {
+          "skills": [
+            "laravel"
+          ]
+        },
+        {
+          "skills": [
+            "django",
+            "drf"
+          ]
+        },
+        {
+          "skills": [
+            "fastapi"
+          ]
+        },
+        {
+          "skills": [
+            "sqlalchemy",
+            "alembic"
+          ]
+        },
+        {
+          "skills": [
+            "axum",
+            "sqlx",
+            "tokio"
+          ]
+        },
+        {
+          "skills": [
+            "openapi"
+          ]
+        },
+        {
+          "skills": [
+            "magento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "shelf": 2,
+      "rows": [
+        {
+          "skills": [
+            "postgresql"
+          ]
+        },
+        {
+          "skills": [
+            "postgis",
+            "timescaledb"
+          ]
+        },
+        {
+          "skills": [
+            "mysql"
+          ]
+        },
+        {
+          "skills": [
+            "redis"
+          ]
+        },
+        {
+          "skills": [
+            "sqlserver",
+            "mongodb"
+          ],
+          "note": "[Add where you used them]"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "shelf": 2,
+      "rows": [
+        {
+          "skills": [
+            "react",
+            "materialui"
+          ]
+        },
+        {
+          "skills": [
+            "nextjs"
+          ]
+        },
+        {
+          "skills": [
+            "tanstack-query",
+            "react-router",
+            "vite"
+          ]
+        },
+        {
+          "skills": [
+            "tailwind"
+          ]
+        },
+        {
+          "skills": [
+            "i18n"
+          ]
+        },
+        {
+          "skills": [
+            "blade"
+          ]
+        },
+        {
+          "skills": [
+            "jquery",
+            "ajax"
+          ],
+          "note": "An earlier Django website"
+        },
+        {
+          "skills": [
+            "bootstrap"
+          ],
+          "note": "An earlier Django website"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "shelf": 3,
+      "rows": [
+        {
+          "skills": [
+            "aws"
+          ]
+        },
+        {
+          "skills": [
+            "docker",
+            "docker-compose"
+          ]
+        },
+        {
+          "skills": [
+            "github-actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "shelf": 3,
+      "rows": [
+        {
+          "skills": [
+            "git"
+          ]
+        },
+        {
+          "skills": [
+            "selenium"
+          ]
+        },
+        {
+          "skills": [
+            "openai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "shelf": 3,
+      "rows": [
+        {
+          "skills": [
+            "playwright"
+          ]
+        },
+        {
+          "skills": [
+            "phpunit"
+          ]
+        },
+        {
+          "skills": [
+            "factories"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "name": "System design",
+      "shelf": 0,
+      "rows": [
+        {
+          "skills": [
+            "service-repository"
+          ]
+        },
+        {
+          "skills": [
+            "modular"
+          ]
+        },
+        {
+          "skills": [
+            "rest",
+            "mvc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interests",
+      "name": "Interests",
+      "shelf": 4,
+      "rows": [
+        {
+          "name": "Geospatial data",
+          "note": "Weather Atlas, Climundo"
+        },
+        {
+          "name": "Automation",
+          "note": "Freelance work, Knotera"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "Learning now",
+      "shelf": 4,
+      "rows": [
+        {
+          "name": "Rust",
+          "note": "For fast, safe backends; practised in Crewvana"
+        }
+      ]
+    }
+  ]
+}

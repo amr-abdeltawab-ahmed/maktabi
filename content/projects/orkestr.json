@@ -1,0 +1,123 @@
+{
+  "slug": "orkestr",
+  "order": 8,
+  "title": "Orkestr",
+  "kind": "Open source",
+  "eyebrow": "Open source, AI agents",
+  "categories": [
+    "featured",
+    "personal",
+    "open"
+  ],
+  "featured": true,
+  "tagline": "Run a company of AI employees on your own machine: hand over an objective, approve the plan, watch the work.",
+  "taglineShort": "AI employees that plan, do and check work on your machine.",
+  "summary": "AI employees that plan, build and review tasks you approve",
+  "blurb": "AI agent company in Go, Python and Next.js",
+  "description": "Self-hosted app where AI employees plan and carry out tasks, run code in throwaway containers and deliver files, shown in a live office.",
+  "overview": "You give employees jobs and an objective, and approve the plan. It works with your own Anthropic, OpenAI or Google Gemini keys. It is tested end to end with a scripted stand-in for the model, so quality, speed and cost with real models are not measured yet.",
+  "problem": "Letting agents run code and spend money needs permissions, approvals, limits and a record of what they did.",
+  "solution": "A Go API owns all data, permissions and rules. A Python runtime fetches work and talks to the model. Every command runs in a new container without network, and every tool call is checked.",
+  "architecture": [
+    {
+      "name": "Next.js",
+      "detail": "app and Phaser office"
+    },
+    {
+      "name": "Go API",
+      "detail": "data, permissions, rules"
+    },
+    {
+      "name": "PostgreSQL",
+      "detail": "also queue and event bus"
+    },
+    {
+      "name": "Agent runtime",
+      "detail": "Python, calls the model"
+    },
+    {
+      "name": "Sandbox",
+      "detail": "one container per command"
+    }
+  ],
+  "features": [
+    "Plans with owners and dependencies that wait for your approval",
+    "Delivery checked by a QA employee",
+    "Python, Node and Go code run in throwaway containers",
+    "Pause, cancel, tool permissions and limits on steps, time and tokens",
+    "Invitations with admin, member and viewer roles",
+    "Provider keys encrypted"
+  ],
+  "decisions": [
+    {
+      "title": "The runtime pulls its work",
+      "text": "It needs no port, scheduler or database access."
+    },
+    {
+      "title": "Tools live in Go",
+      "text": "They change company data, so they sit next to authorization."
+    },
+    {
+      "title": "PostgreSQL is the queue",
+      "text": "Partial unique indexes allow one active run per task, whatever the code does."
+    },
+    {
+      "title": "The sandbox is its own service",
+      "text": "Running code needs control over Docker, which nothing else should have."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Model providers",
+      "value": "3"
+    },
+    {
+      "label": "Network for agent commands",
+      "value": "None"
+    },
+    {
+      "label": "Tested with",
+      "value": "A stand-in model"
+    },
+    {
+      "label": "Licence",
+      "value": "MIT"
+    }
+  ],
+  "tech": [
+    "golang",
+    "python",
+    "nextjs",
+    "postgresql",
+    "typescript",
+    "react",
+    "tailwind",
+    "openai",
+    "rest",
+    "service-repository",
+    "docker",
+    "docker-compose",
+    "playwright"
+  ],
+  "related": [
+    "knotera",
+    "climundo"
+  ],
+  "cover": "projects/orkestr",
+  "coverAlt": "The isometric office with employees at desks and in meetings",
+  "screens": [
+    {
+      "title": "The live office",
+      "image": "projects/orkestr-office"
+    },
+    {
+      "title": "A project with tasks, files and history",
+      "image": "projects/orkestr-project"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/amr-abdeltawab-ahmed/orkestr",
+    "demo": null
+  },
+  "experience": null
+}

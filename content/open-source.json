@@ -1,0 +1,119 @@
+{
+  "countsNote": "All under the MIT licence",
+  "profileUrl": "https://github.com/amr-abdeltawab-ahmed",
+  "repositories": [
+    {
+      "id": "crewvana",
+      "name": "crewvana",
+      "url": "https://github.com/amr-abdeltawab-ahmed/crewvana",
+      "visibility": "Public",
+      "description": "HR and payroll in Rust and React.",
+      "language": "Rust",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/crewvana#readme"
+    },
+    {
+      "id": "enrolera",
+      "name": "enrolera",
+      "url": "https://github.com/amr-abdeltawab-ahmed/enrolera",
+      "visibility": "Public",
+      "description": "Student affairs in Django and React.",
+      "language": "Python",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/enrolera#readme"
+    },
+    {
+      "id": "remedessa",
+      "name": "remedessa",
+      "url": "https://github.com/amr-abdeltawab-ahmed/remedessa",
+      "visibility": "Public",
+      "description": "Online pharmacy in Laravel and React.",
+      "language": "PHP",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/remedessa#readme"
+    },
+    {
+      "id": "lendestra",
+      "name": "lendestra",
+      "url": "https://github.com/amr-abdeltawab-ahmed/lendestra",
+      "visibility": "Public",
+      "description": "Simulated lending platform in Django and React.",
+      "language": "Python",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/lendestra#readme"
+    },
+    {
+      "id": "seatvana",
+      "name": "seatvana",
+      "url": "https://github.com/amr-abdeltawab-ahmed/seatvana",
+      "visibility": "Public",
+      "description": "Venue booking with seat views, in Go and Next.js.",
+      "language": "Go",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/seatvana#readme"
+    },
+    {
+      "id": "ordivana",
+      "name": "ordivana",
+      "url": "https://github.com/amr-abdeltawab-ahmed/ordivana",
+      "visibility": "Public",
+      "description": "Order and payment platform in Laravel and React.",
+      "language": "PHP",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/ordivana#readme"
+    },
+    {
+      "id": "climundo",
+      "name": "climundo",
+      "url": "https://github.com/amr-abdeltawab-ahmed/climundo",
+      "visibility": "Public",
+      "description": "Climate data explorer in FastAPI, PostGIS and React.",
+      "language": "Python",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/climundo#readme"
+    },
+    {
+      "id": "orkestr",
+      "name": "orkestr",
+      "url": "https://github.com/amr-abdeltawab-ahmed/orkestr",
+      "visibility": "Public",
+      "description": "AI agent company in Go, Python and Next.js.",
+      "language": "Go",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/orkestr#readme"
+    },
+    {
+      "id": "rendezly",
+      "name": "rendezly",
+      "url": "https://github.com/amr-abdeltawab-ahmed/rendezly",
+      "visibility": "Public",
+      "description": "Appointment scheduling in Go and React.",
+      "language": "Go",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/rendezly#readme"
+    },
+    {
+      "id": "knotera",
+      "name": "knotera",
+      "url": "https://github.com/amr-abdeltawab-ahmed/knotera",
+      "visibility": "Public",
+      "description": "Workflow automation in Go and React.",
+      "language": "Go",
+      "stars": null,
+      "forks": null,
+      "docs": "https://github.com/amr-abdeltawab-ahmed/knotera#readme"
+    }
+  ],
+  "libraries": [],
+  "contributions": [],
+  "contributionsEmpty": "None listed yet. When you have a merged pull request, add it to open-source.json and it appears here."
+}

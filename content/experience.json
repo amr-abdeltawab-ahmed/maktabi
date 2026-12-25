@@ -1,0 +1,99 @@
+[
+  {
+    "id": "homzmart",
+    "company": "Homzmart",
+    "role": "Backend Developer",
+    "type": "full-time",
+    "from": "2025-08",
+    "to": null,
+    "work": [
+      "Develop and maintain backend features in Laravel, Magento, Django and Golang",
+      "Work with AWS cloud services",
+      "Use Docker to streamline development workflows"
+    ],
+    "tech": [
+      "php",
+      "laravel",
+      "magento",
+      "python",
+      "django",
+      "golang",
+      "mysql",
+      "rest",
+      "git",
+      "docker",
+      "aws"
+    ],
+    "summary": "Laravel, Magento, Django and Golang, on AWS and Docker.",
+    "decision": "[Add one decision you made here, and why]"
+  },
+  {
+    "id": "medicaspace",
+    "company": "Medicaspace",
+    "role": "Backend Developer",
+    "type": "part-time",
+    "from": "2025-10",
+    "to": null,
+    "work": [
+      "Develop and maintain backend applications in Laravel",
+      "Build REST APIs and Blade interfaces on MySQL"
+    ],
+    "tech": [
+      "php",
+      "laravel",
+      "blade",
+      "mysql",
+      "rest",
+      "git",
+      "modular"
+    ],
+    "summary": "Laravel with a modular architecture, REST APIs and Blade.",
+    "decision": "Modular architecture, so each part of the application can change on its own."
+  },
+  {
+    "id": "freelance",
+    "company": "Freelance",
+    "role": "Self-employed developer",
+    "type": "self-employed",
+    "from": "2023-07",
+    "to": "2025-07",
+    "work": [
+      "Built Python automation that cut manual tasks by more than 70%"
+    ],
+    "tech": [
+      "python",
+      "selenium",
+      "openai",
+      "laravel",
+      "postgresql"
+    ],
+    "summary": "Python automation that cut manual tasks by more than 70%.",
+    "decision": "[Add one decision you made here, and why]"
+  },
+  {
+    "id": "cairo-university",
+    "company": "Cairo University",
+    "role": "Bachelor's in Information Systems",
+    "type": "education",
+    "from": "2021-10",
+    "to": "2025-07",
+    "work": [
+      "Faculty of Computer Science and Artificial Intelligence",
+      "Graduation project: Weather Atlas"
+    ],
+    "tech": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "postgis",
+      "timescaledb",
+      "react",
+      "materialui",
+      "pandas",
+      "geopandas",
+      "xarray"
+    ],
+    "summary": "Graduation project: Weather Atlas.",
+    "decision": "ICPC ECPC Qualifications 2023, Honorable Mention."
+  }
+]

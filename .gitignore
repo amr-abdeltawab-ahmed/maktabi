@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+*:Zone.Identifier
+.env
+test-results/
+playwright-report/
+
+# Kept on this machine only
+/docs/
+/design-src/
+/public/*.pdf
