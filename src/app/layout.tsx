@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat_Brush, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Overlays } from "@/components/shell/Overlays";
 import { OfficeData } from "@/components/shell/OfficeData";
 import { Providers } from "@/components/shell/Providers";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <Overlays />
         </OfficeData>
+        <SpeedInsights />
       </body>
     </html>
   );
