@@ -114,7 +114,6 @@ npm run build && npm run test:e2e
 - The character turns his head, breathes and sways. He does not type, walk or wave.
 - Some personal texts are still placeholders in `[brackets]`; `showPlaceholders: false` in `content/site.json` hides them.
 - The contact form opens a draft in the visitor's email app. The site sends nothing.
-- The CV file is not in the repository. Without it, the CV buttons open the recruiter view.
 - The office model cannot be rebuilt from this repository.
 - Tested in Chromium only.
 

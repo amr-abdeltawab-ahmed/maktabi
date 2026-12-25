@@ -84,7 +84,7 @@ function check(c: Content, root: string) {
   };
 
   const { cv, portrait } = c.profile;
-  // The CV file is not in the repository. Without it the recruiter view, which prints, stands in.
+  // Without the CV file the recruiter view, which prints, stands in.
   if (cv?.startsWith("/") && !existsSync(join(root, "public", cv))) {
     console.warn(`content/profile.json: cv: public${cv} does not exist, so the buttons open the recruiter view`);
     c.profile.cv = null;

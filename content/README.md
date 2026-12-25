@@ -35,7 +35,7 @@ You never type it. A skill is matched by its id against `tech` in `experience.js
 - `"https://..."`: opens that address in a new tab.
 - `null`: the button leads to `/recruiter/`, where it prints the page (Save as PDF).
 
-Git ignores PDF files directly in `public/`, so a CV with private details is not published by accident.
+Except for `Amr-Abdeltawab.pdf`, Git ignores PDF files directly in `public/`, so a CV with private details is not published by accident.
 
 ## Add a project
 
