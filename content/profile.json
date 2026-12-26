@@ -11,7 +11,6 @@
     { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/amr-abdeltawabb/" }
   ],
   "cv": "/Amr-Abdeltawab.pdf",
-  "availability": "[Open to work? Notice period?]",
   "portrait": "profile/amr",
   "portraitAlt": "Amr smiling, arms crossed, in a cream hoodie and round glasses",
   "summary": "Backend developer working in Laravel, Django and Golang. Two current roles, a degree from Cairo University, and open-source projects you can run yourself.",
@@ -23,7 +22,6 @@
     "storyShort": "I studied Information Systems at Cairo University and freelanced alongside it. Today I work on backend at Homzmart and Medicaspace.",
     "howIWork": "I write the plan before the code and keep each step small enough to test. When a rule matters, I put it where it cannot be skipped: on the server and in the database.",
     "heading": "Towards designing whole backend systems, from the data model to the way they run in production.",
-    "interests": "Backend architecture, geospatial data, automation.",
-    "away": "[Two or three real interests]"
+    "interests": "Backend architecture, geospatial data, automation."
   }
 }

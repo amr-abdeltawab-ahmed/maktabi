@@ -3,7 +3,7 @@ import { profile, seed, settle } from "./helpers";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
-const send = (page: Page) => page.getByRole("button", { name: "Write in my email app" });
+const send = (page: Page) => page.getByRole("button", { name: "Open in your email app" });
 
 const note = "Hello, a question about one of your projects.";
 

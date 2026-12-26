@@ -71,9 +71,11 @@ export function Timeline({ title, roles, now }: { title: string; roles: Entry[];
         </ul>
         <div className="flex w-[300px] min-w-0 flex-col gap-2.5">
           <p className="font-mono text-sm leading-[21px] text-signal">{current.stack}</p>
-          <p className="text-ui leading-[22px] text-quiet">
-            <RichText>{current.decision}</RichText>
-          </p>
+          {current.decision && (
+            <p className="text-ui leading-[22px] text-quiet">
+              <RichText>{current.decision}</RichText>
+            </p>
+          )}
         </div>
       </div>
     </InStage>

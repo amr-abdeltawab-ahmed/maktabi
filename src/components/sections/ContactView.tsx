@@ -19,7 +19,7 @@ export function ContactView() {
       <h1 className="text-title phone:text-[26px] phone:leading-8">{page.title}</h1>
       <p className="text-quiet phone:hidden">
         <RichText>{page.intro}</RichText>
-        {isFilled(profile.availability) && (
+        {profile.availability && isFilled(profile.availability) && (
           <>
             {" "}
             Availability: <RichText>{profile.availability}</RichText>

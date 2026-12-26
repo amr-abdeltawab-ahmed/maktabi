@@ -152,10 +152,10 @@
 .stage-overlay .stage-box > * { pointer-events: auto; }
 
 @media (min-width: 1200px) {
-  .stage { position: fixed; inset: 0; }
-  .stage-box { width: max(100vw, 160dvh); left: 50%; top: 50%; translate: -50% -50%; }
+  .stage { position: fixed; inset: 0; --stage-w: max(100vw, 160dvh); --stage-x: 50vw; }
+  .stage-box { width: var(--stage-w); left: var(--stage-x); top: 50%; translate: -50% -50%; }
   /* No WebGL: the picture moves left and the section list takes the right side. */
-  .stage[data-fallback] .stage-box { left: calc(50% - 13vw); }
+  .stage[data-fallback] { --stage-x: calc(50vw - 13vw); }
   .stage[data-fallback] .lamp[data-right] { display: none; }
   .stage[data-view="panel"]::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -209,7 +209,7 @@
 }
 
 .lamp {
-  position: absolute; display: grid; place-items: center;
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); display: grid; place-items: center;
   width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: var(--layer-lamps);
 }
 .lamp-dot {
@@ -232,6 +232,15 @@
 }
 .lamp-label[data-side="top"] { top: auto; bottom: 40px; }
 .lamp-label[data-side="left"] { left: auto; right: 40px; top: 50%; translate: 0 -50%; }
+/* A label under or over its lamp moves just enough to stay clear of the rail and the window's edges. */
+@media (min-width: 1200px) {
+  .lamp-label:not([data-side="left"]) {
+    --lamp-x: calc(var(--stage-x) + (var(--x) / 100 - 0.5) * var(--stage-w));
+    --lamp-y: calc(50dvh + (var(--y) / 100 - 0.5) * var(--stage-w) / 1.6);
+    translate: clamp(var(--rail) + 12px - var(--lamp-x), -50%, 100vw - 12px - 100% - var(--lamp-x)) 0;
+  }
+  .lamp-label[data-side="bottom"] { top: max(40px, 34px - var(--lamp-y)); }
+}
 .lamp:hover .lamp-label, .lamp:focus-visible .lamp-label, [data-labels] .lamp-label { visibility: visible; }
 .lamp:hover .lamp-label, .lamp:focus-visible .lamp-label { z-index: 1; }
 .lamps:not(:has(.lamp:hover, .lamp:focus-visible)) .lamp[data-pin~="desk"] .lamp-label { visibility: visible; }
@@ -255,6 +264,14 @@
   .lamp-label { padding: 6px 10px; }
   .lamp-label small { display: none; }
   .lamps:not(:has(.lamp:hover, .lamp:focus-visible)) .lamp[data-pin~="phone"] .lamp-label { visibility: visible; }
+}
+
+/* By day the name stands on the window and the frames: a soft halo keeps it readable and the room visible. */
+@media (min-width: 1200px) {
+  [data-time="day"] .room-title {
+    text-shadow: 0 0 1px var(--panel), 0 0 2px var(--panel), 0 0 4px var(--panel), 0 0 6px var(--panel), 0 0 10px var(--panel), 0 0 10px var(--panel), 0 0 18px var(--panel);
+  }
+  [data-time="day"] .room-title p { color: var(--text); font-weight: 600; }
 }
 
 /* The first visit points at one lamp. */

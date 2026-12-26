@@ -12,7 +12,7 @@ export function Home() {
   const { profile, site } = getContent();
   return (
     <>
-      <header className="absolute top-7 left-[calc(var(--rail)+32px)] z-(--layer-panel) flex flex-col gap-1 wide:top-8 wide:left-[calc(var(--rail)+36px)] tab:top-6 tab:left-8 phone:top-3.5 phone:left-4 phone:gap-0 land:top-4 land:left-18 land:w-[170px] land:gap-3">
+      <header className="room-title absolute top-7 left-[calc(var(--rail)+32px)] z-(--layer-panel) flex flex-col gap-1 wide:top-8 wide:left-[calc(var(--rail)+36px)] tab:top-6 tab:left-8 phone:top-3.5 phone:left-4 phone:gap-0 land:top-4 land:left-18 land:w-[170px] land:gap-3">
         <h1 className="text-title wide:text-4xl wide:leading-[42px] wide:tracking-[-0.8px] phone:text-[22px] phone:leading-7 phone:tracking-[-0.3px] land:text-xl land:leading-[25px]">{profile.name}</h1>
         <p className="text-base leading-[22px] text-quiet wide:text-lg wide:leading-[26px] phone:text-ui land:text-ui">
           <span className="land:hidden">

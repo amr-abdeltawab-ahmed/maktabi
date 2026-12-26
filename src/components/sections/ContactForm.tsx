@@ -54,7 +54,7 @@ export function ContactForm({ to }: { to: string }) {
         <Field label="Your email" type="email" autoComplete="email" placeholder="you@company.com" error={errors.email} {...field("email")} />
         <Field label="What is it about?" multiline error={errors.message} {...field("message")} />
         <Button type="submit" variant="main" large icon="mail">
-          Write in my email app
+          Open in your email app
         </Button>
       </form>
     );
