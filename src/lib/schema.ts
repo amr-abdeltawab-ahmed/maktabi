@@ -26,11 +26,11 @@ export const profileSchema = obj({
   email: z.email(),
   links: z.array(obj({ id: z.enum(["github", "linkedin", "website"]), label: text, url })),
   cv: z.union([z.string().startsWith("/"), url], { error: 'use null, a file in public such as "/cv.pdf", or a full https URL' }).nullable(),
-  availability: text,
+  availability: text.optional(),
   portrait: image,
   portraitAlt: text,
   summary: text,
-  about: obj({ greeting: text, intro: text, invite: text, story: text, storyShort: text, howIWork: text, heading: text, interests: text, away: text }),
+  about: obj({ greeting: text, intro: text, invite: text, story: text, storyShort: text, howIWork: text, heading: text, interests: text, away: text.optional() }),
 });
 
 const vector = z.tuple([z.number(), z.number(), z.number()]);
@@ -70,7 +70,7 @@ export const experienceSchema = z.array(obj({
   tech: z.array(id),
   project: id.optional(),
   summary: text,
-  decision: text,
+  decision: text.optional(),
 }));
 
 export const skillsSchema = obj({
@@ -96,7 +96,6 @@ export const openSourceSchema = obj({
   repositories: z.array(repository),
   libraries: z.array(repository),
   contributions: z.array(repository),
-  contributionsEmpty: text,
 });
 
 export const achievementsSchema = z.array(obj({

@@ -10,8 +10,8 @@ import { isFilled } from "@/lib/text";
 // On a phone everything beyond the first screen waits behind "Read all".
 const later = "phone:hidden phone:group-has-[#more:target]:block";
 
-function Topic({ title, text, className }: { title: string; text: string; className?: string }) {
-  if (!isFilled(text)) return null;
+function Topic({ title, text, className }: { title: string; text?: string; className?: string }) {
+  if (!text || !isFilled(text)) return null;
   return (
     <div className={`flex flex-col gap-2 ${className ?? ""}`}>
       <h2 className="text-base leading-[22px] font-bold">{title}</h2>
@@ -25,7 +25,7 @@ function Topic({ title, text, className }: { title: string; text: string; classN
 export function AboutView() {
   const { profile } = getContent();
   const { about } = profile;
-  const facts = [["Based in", profile.location], ["Availability", profile.availability]].filter(([, value]) => isFilled(value));
+  const facts = [["Based in", profile.location], ["Availability", profile.availability ?? ""]].filter(([, value]) => isFilled(value));
   const role = `${profile.title} in ${profile.city}`;
   return (
     <SidePanel label="About me" phone="sheet" className="group phone:flex phone:flex-col">

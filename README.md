@@ -2,6 +2,10 @@
 
 **Amr Abdeltawab's portfolio as a virtual office you can walk through.** *Maktabi* (مكتبي) is Arabic for "my office".
 
+**[Live demo: office.amrabdeltawab.com](https://office.amrabdeltawab.com)**
+
+My other portfolio is [AmrOS](https://www.amrabdeltawab.com), a small desktop operating system.
+
 ![The office by night, with a lamp on every object that opens a section](.github/images/office-night.jpg)
 
 [Features](#features) · [Quick start](#quick-start) · [Make it yours](#make-it-yours) · [Production](#production) · [How it works](#how-it-works) · [Development](#development-and-tests) · [Limits](#limits) · [License](#license)
@@ -46,7 +50,7 @@ The code is yours to use under the MIT licence. Amr's portrait, character, texts
 
 ## Production
 
-One [Caddy](https://caddyserver.com/) container serves the static files.
+The live site runs on [Vercel](https://vercel.com/). To host it yourself, use the [Caddy](https://caddyserver.com/) container, which serves the static files:
 
 1. Point a DNS `A` record at your server.
 2. Open TCP 80 and 443, and UDP 443 for HTTP/3, in your provider's firewall and on the server itself.
@@ -70,7 +74,7 @@ docker compose up -d --no-build --wait
 
 **Behind another proxy.** If something else already uses ports 80 and 443, keep `SITE_ADDRESS=:80`, pick a free `HTTP_PORT` and point your proxy at it.
 
-HTTPS and ARM servers have not been tried yet.
+When self-hosting, HTTPS and ARM servers have not been tried yet.
 
 ## How it works
 
@@ -112,7 +116,6 @@ npm run build && npm run test:e2e
 
 - Section close-ups are evening pictures, also in day mode.
 - The character turns his head, breathes and sways. He does not type, walk or wave.
-- Some personal texts are still placeholders in `[brackets]`; `showPlaceholders: false` in `content/site.json` hides them.
 - The contact form opens a draft in the visitor's email app. The site sends nothing.
 - The office model cannot be rebuilt from this repository.
 - Tested in Chromium only.

@@ -59,18 +59,27 @@ function Note({ title, text }: { title: string; text: string }) {
 export function Workbench({ data }: { data: OpenSource }) {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("repositories");
   const list = data[tab];
-  const contributions = <Note title="Contributions to other projects" text={data.contributionsEmpty} />;
+  const { contributions } = data;
+  // Contributions stay hidden until there is one.
+  const shown = tabs.filter((t) => t.id !== "contributions" || contributions.length);
   return (
     <>
       <div className="js-only">
-        <Chips label="Kind of work" items={[...tabs]} value={tab} onChange={(id) => setTab(id as typeof tab)} />
+        <Chips label="Kind of work" items={shown} value={tab} onChange={(id) => setTab(id as typeof tab)} />
       </div>
       <div role="tabpanel" aria-label={tabs.find((t) => t.id === tab)!.label}>
         {list.map((repo) => (
           <Repository key={repo.id} repo={repo} />
         ))}
-        {!list.length && (tab === "contributions" ? contributions : <Note title={tabs.find((t) => t.id === tab)!.label} text="None listed yet." />)}
-        {tab === "repositories" && !data.contributions.length && contributions}
+        {!list.length && <Note title={tabs.find((t) => t.id === tab)!.label} text="None listed yet." />}
+        {tab === "repositories" && contributions.length > 0 && (
+          <section aria-labelledby="contributions" className="border-t border-line pt-4">
+            <h2 id="contributions" className="pb-4 text-[17px] leading-6 font-bold">Contributions to other projects</h2>
+            {contributions.map((repo) => (
+              <Repository key={repo.id} repo={repo} />
+            ))}
+          </section>
+        )}
       </div>
     </>
   );

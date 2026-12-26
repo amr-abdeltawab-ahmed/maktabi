@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Zone } from "@/lib/schema";
 import { play } from "@/lib/sound";
 import { useStore } from "@/store";
@@ -27,7 +28,7 @@ function Lamps({ zones, phone, className }: { zones: Zone[]; phone?: boolean; cl
         const show = () => set({ hover: zone.id });
         const hide = () => set({ hover: null });
         return (
-          <Link key={zone.id} href={zoneHref(zone)} aria-label={`${zone.label}. ${zone.hint}`} className="lamp text-text" style={{ left: `${at.x}%`, top: `${at.y}%` }}
+          <Link key={zone.id} href={zoneHref(zone)} aria-label={`${zone.label}. ${zone.hint}`} className="lamp text-text" style={{ "--x": at.x, "--y": at.y } as CSSProperties}
             data-show={zone.showOn?.join(" ")} data-pin={zone.pinnedOn?.join(" ")} data-visited={visited.includes(zone.id) || undefined}
             data-spot={zone === spot || undefined} data-right={at.x > 66 || undefined} onClick={() => play("lamp")}
             onMouseEnter={show} onMouseLeave={hide} onFocus={(e) => e.currentTarget.matches(":focus-visible") && show()} onBlur={hide}>

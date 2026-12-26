@@ -24,8 +24,7 @@
       "docker",
       "aws"
     ],
-    "summary": "Laravel, Magento, Django and Golang, on AWS and Docker.",
-    "decision": "[Add one decision you made here, and why]"
+    "summary": "Laravel, Magento, Django and Golang, on AWS and Docker."
   },
   {
     "id": "medicaspace",
@@ -67,8 +66,7 @@
       "laravel",
       "postgresql"
     ],
-    "summary": "Python automation that cut manual tasks by more than 70%.",
-    "decision": "[Add one decision you made here, and why]"
+    "summary": "Python automation that cut manual tasks by more than 70%."
   },
   {
     "id": "cairo-university",
