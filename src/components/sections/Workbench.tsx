@@ -60,14 +60,17 @@ export function Workbench({ data }: { data: OpenSource }) {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("repositories");
   const list = data[tab];
   const { contributions } = data;
-  // Contributions stay hidden until there is one.
-  const shown = tabs.filter((t) => t.id !== "contributions" || contributions.length);
+  // Libraries and contributions stay hidden until there is one, and a single tab needs no bar.
+  const shown = tabs.filter((t) => t.id === "repositories" || data[t.id].length);
+  const tabbed = shown.length > 1;
   return (
     <>
-      <div className="js-only">
-        <Chips label="Kind of work" items={shown} value={tab} onChange={(id) => setTab(id as typeof tab)} />
-      </div>
-      <div role="tabpanel" aria-label={tabs.find((t) => t.id === tab)!.label}>
+      {tabbed && (
+        <div className="js-only">
+          <Chips label="Kind of work" items={shown} value={tab} onChange={(id) => setTab(id as typeof tab)} />
+        </div>
+      )}
+      <div role={tabbed ? "tabpanel" : undefined} aria-label={tabbed ? tabs.find((t) => t.id === tab)!.label : undefined}>
         {list.map((repo) => (
           <Repository key={repo.id} repo={repo} />
         ))}
