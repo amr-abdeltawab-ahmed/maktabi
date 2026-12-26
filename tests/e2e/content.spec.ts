@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { featuredProject, projects, seed, settle } from "./helpers";
 
@@ -85,17 +86,21 @@ test("skills: a category chip shows its skills", async ({ page, context }) => {
   await expect(page.getByRole("tabpanel", { name })).toBeVisible();
 });
 
-test("open source: a kind-of-work chip changes the list", async ({ page, context }) => {
+test("open source: only kinds of work with entries get a tab, and one kind gets no tab bar", async ({ page, context }) => {
+  const work = JSON.parse(readFileSync("content/open-source.json", "utf8"));
+  const others = ["libraries", "contributions"].filter((kind) => work[kind].length);
   await seed(context);
   await page.goto("/open-source/");
   await settle(page);
-  const tab = page.getByRole("tab").nth(1);
-  const name = (await tab.innerText()).trim();
-  const before = await page.getByRole("tabpanel").first().innerText();
-  await tab.click();
-  await expect(tab).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel", { name })).toBeVisible();
-  await expect.poll(() => page.getByRole("tabpanel").first().innerText()).not.toEqual(before);
+  await expect(page.getByRole("link", { name: work.repositories[0].name, exact: true })).toBeVisible();
+  await expect(page.getByText("None listed yet.")).toHaveCount(0);
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(others.length ? others.length + 1 : 0);
+  await expect(page.getByRole("tablist")).toHaveCount(others.length ? 1 : 0);
+  if (!others.length) return;
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel").getByRole("link", { name: work[others[0]][0].name, exact: true })).toBeVisible();
 });
 
 test("experience: a timeline role shows its details", async ({ page, context }) => {
